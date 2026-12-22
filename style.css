@@ -119,3 +119,8 @@ nav a:hover{color:#ff8790;text-shadow:0 0 12px #ff2638;transform:translateY(-2px
 @media (prefers-reduced-motion:reduce) {
   .christmas-banner,.snowflake,.holiday-corner {animation:none!important}
 }
+
+/* FINAL CHRISTMAS THEME FIX */
+.section { background-color: #080609; }
+.darker { background-color: #10080c; }
+.christmas-snow, .snowflake { pointer-events: none; }
