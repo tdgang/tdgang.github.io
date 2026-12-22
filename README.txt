@@ -1,26 +1,18 @@
-TD GANG GAMING WEBSITE
-=======================
+TD GANG — CHRISTMAS EDITION
+===========================
 
-Brand structure:
-- Team name: TD GANG
-- Tagline: POWERED BY FREZCO x KIUZEE
-- Owners & founders: FREZCO and KIUZEE
+Included:
+- Black / red gaming theme with Christmas green accents
+- Lightweight animated snowfall and festive decorations
+- Animated holiday banner
+- FREZCO YouTube channel: https://www.youtube.com/@OfficialFrezco18
+- KIUZEE marked as COMING SOON (no placeholder channel link)
 
-HOW TO OPEN
-1. Extract the ZIP file.
-2. Open the td_gang_gaming_website folder.
-3. Double-click index.html. It opens in your browser.
+PUBLISH:
+1. Extract this ZIP.
+2. Open your GitHub repository for tdgang.github.io.
+3. Upload/replace index.html, style.css and script.js in the repository root.
+4. Commit the changes.
+5. Refresh https://tdgang.github.io/ (Ctrl + F5).
 
-HOW TO CUSTOMIZE
-1. Open script.js using Notepad.
-2. Add your YouTube channel URL, YouTube live video ID, WhatsApp channel URL and TikTok URL.
-3. Add your video URLs in the videos section of SETTINGS.
-4. Save the file and refresh the website in your browser.
-
-YouTube live video ID:
-For https://www.youtube.com/watch?v=ABC123 the video ID is ABC123.
-
-To add a download:
-Put a file you own or have permission to share in the downloads folder, then add a link to it in index.html.
-
-The site uses Google Fonts when internet is available; it still works without them.
+The snowfall uses a small number of lightweight elements and respects reduced-motion settings.

@@ -35,9 +35,82 @@ document.querySelectorAll('[data-video]').forEach(link => {
   if (url) link.href = url;
   else link.addEventListener('click', e => { e.preventDefault(); alert('Add this video URL in script.js first.'); });
 });
-const socials = { frezco: 'https://www.youtube.com/results?search_query=FREZCO', kiuzee: 'https://www.youtube.com/results?search_query=KIUZEE', whatsapp: SETTINGS.whatsappChannel, tiktok: SETTINGS.tiktok };
+const socials = { frezco: 'https://www.youtube.com/@OfficialFrezco18', kiuzee: '', whatsapp: SETTINGS.whatsappChannel, tiktok: SETTINGS.tiktok };
 document.querySelectorAll('[data-social]').forEach(link => {
   const url = socials[link.dataset.social];
   if (url) { link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+  else if (link.dataset.social === 'kiuzee') { link.addEventListener('click', e => { e.preventDefault(); }); }
   else link.addEventListener('click', e => { e.preventDefault(); alert('Add this social link in script.js first.'); });
 });
+
+
+// Scroll reveal: sections and cards gently enter as the page is explored.
+const revealTargets = document.querySelectorAll(
+  '.heading, .livebox, .card, .team-intro, .owner, .roster, .news article, .download, .contact > div'
+);
+revealTargets.forEach(el => el.classList.add('reveal'));
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealTargets.forEach(el => revealObserver.observe(el));
+} else {
+  revealTargets.forEach(el => el.classList.add('visible'));
+}
+
+// Small ambient red particles for a subtle gaming-arena atmosphere.
+const particleLayer = document.createElement('div');
+particleLayer.className = 'floating-particles';
+particleLayer.setAttribute('aria-hidden', 'true');
+document.body.appendChild(particleLayer);
+for (let i = 0; i < 24; i++) {
+  const dot = document.createElement('span');
+  dot.className = 'particle';
+  dot.style.left = `${(i * 37) % 100}%`;
+  dot.style.bottom = `${-10 - ((i * 13) % 35)}px`;
+  dot.style.animationDelay = `${(i % 12) * -1.7}s`;
+  dot.style.animationDuration = `${15 + (i % 9) * 2}s`;
+  particleLayer.appendChild(dot);
+}
+
+// Gentle 3D tilt on desktop cards; disabled for touch and reduced-motion users.
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mousemove', event => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(850px) rotateY(${x * 7}deg) rotateX(${-y * 6}deg) translateY(-5px)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+}
+
+
+// Christmas snowfall: a small number of lightweight DOM flakes.
+const snowLayer = document.createElement('div');
+snowLayer.className = 'christmas-snow';
+snowLayer.setAttribute('aria-hidden', 'true');
+document.body.appendChild(snowLayer);
+const snowSymbols = ['❄', '✧', '·'];
+for (let i = 0; i < 24; i++) {
+  const flake = document.createElement('span');
+  flake.className = 'snowflake';
+  flake.textContent = snowSymbols[i % snowSymbols.length];
+  flake.style.left = `${(i * 43) % 100}%`;
+  flake.style.fontSize = `${8 + (i % 4) * 3}px`;
+  flake.style.animationDuration = `${10 + (i % 8) * 2}s`;
+  flake.style.animationDelay = `${-(i % 13) * 1.4}s`;
+  snowLayer.appendChild(flake);
+}
+const holidayCorner = document.createElement('div');
+holidayCorner.className = 'holiday-corner';
+holidayCorner.setAttribute('aria-hidden', 'true');
+holidayCorner.textContent = '🎄🎁';
+document.body.appendChild(holidayCorner);
