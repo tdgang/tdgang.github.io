@@ -124,3 +124,16 @@ nav a:hover{color:#ff8790;text-shadow:0 0 12px #ff2638;transform:translateY(-2px
 .section { background-color: #080609; }
 .darker { background-color: #10080c; }
 .christmas-snow, .snowflake { pointer-events: none; }
+
+
+/* TD GANG CHRISTMAS RED + SNOW PATCH */
+:root { --bg:#080306; --panel:#16070b; --blue:#ff1838; --cyan:#ff6478; --line:rgba(255,35,60,.32); --muted:#b69aa2; }
+body, .section { background:#080306 !important; }
+.darker, .ticker { background:#120509 !important; }
+.topbar { background:rgba(12,4,7,.94) !important; border-color:rgba(255,35,60,.45) !important; }
+.badge-inner { background:linear-gradient(145deg,#650b20,#150509 75%) !important; }
+.chips, .scroll, footer, .hint { color:#c49aa5 !important; }
+.hero h1 span, .heading h2 span, .contact h2 span { color:#ff2948 !important; }
+.christmas-snow { position:fixed !important; inset:0 !important; z-index:9999 !important; overflow:hidden !important; pointer-events:none !important; }
+.snowflake { position:absolute !important; top:-25px !important; color:#fff !important; opacity:.9 !important; text-shadow:0 0 8px #fff,0 0 15px #b9dfff !important; animation-name:snowFall !important; animation-timing-function:linear !important; animation-iteration-count:infinite !important; }
+@keyframes snowFall { 0% { transform:translate3d(0,-25px,0) rotate(0); opacity:0 } 10% {opacity:.95} 100% { transform:translate3d(35px,110vh,0) rotate(360deg); opacity:.8 } }

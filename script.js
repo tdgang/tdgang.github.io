@@ -110,13 +110,13 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 }
 
 // Lightweight snowfall.
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+{
   const snowLayer = document.createElement('div');
   snowLayer.className = 'christmas-snow';
   snowLayer.setAttribute('aria-hidden', 'true');
   document.body.appendChild(snowLayer);
-  const snowSymbols = ['❄', '✧', '·'];
-  for (let i = 0; i < 24; i++) {
+  const snowSymbols = ['❄', '❅', '✧'];
+  for (let i = 0; i < 55; i++) {
     const flake = document.createElement('span');
     flake.className = 'snowflake';
     flake.textContent = snowSymbols[i % snowSymbols.length];
